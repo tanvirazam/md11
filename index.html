@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <h1 style="text-align: center;color: #3700ff;">Welcome to Student Management System <span
+            style="color: #000;font-size: 20px;display: block;">(Open Console)</span></h1>
+
+
+
+
+    <script>
+        let students = []
+
+        let idCounter = 1
+
+        function addStudent(name, marks) {
+
+            let grade
+
+            if (marks >= 80 && marks <= 100) {
+                grade = 'A+'
+            } else if (marks >= 70) {
+                grade = 'A'
+            } else if (marks >= 60) {
+                grade = 'B'
+            } else {
+                grade = 'Fail'
+            }
+
+
+            let student = {
+                id: idCounter++,
+                name: name,
+                marks: marks,
+                grade: grade
+            }
+
+            students.push(student);
+            return students
+
+        }
+
+
+
+        // find single student by id 
+
+
+        function findStudent(id) {
+
+            console.log("Find student by id :")
+
+            let result
+
+            switch (true) {
+                case students.length === 0:
+                    result = "No Student Found"
+                    break
+                default:
+                    result = students.find(s => s.id === id) || "Student Not Found"
+            }
+
+            return result
+
+        }
+
+
+        // for loop to  show all students 
+
+
+        function showStudent() {
+
+            console.log("...... Student List ......")
+            for (let i = 0; i < students.length; i++) {
+                console.log(
+                    `${students[i].id} . ${students[i].name} - Marks : ${students[i].marks}, Grade : ${students[i].grade} .`
+                    )
+
+            }
+        }
+
+
+        // total marks 
+
+        function totalMarks() {
+            let i = 0
+            let total = 0
+
+            while (i < students.length) {
+                total += students[i].marks
+                i++
+            }
+
+            return total
+        }
+
+
+        function showMessage() {
+
+            let printed = false
+
+            do {
+
+                console.log("Welcome to Student Grade Management System")
+                printed = true
+
+            } while (!printed);
+
+        }
+
+
+
+        // students details
+
+        function showStudentDetails(student) {
+            console.log("------ Student Details ------")
+
+
+            for (let key in student) {
+
+                console.log(` ${key} : ${student[key]}`)
+            }
+        }
+
+
+
+        // delete student
+
+
+        // delete student
+
+        // let deleteStudent = function(id){
+        //     let index = students.findIndex(s=>s.id === id)
+
+        //     if(index !==-1){
+        //         students.splice(index,1)
+
+        //         return "Student deleted successfully"
+        //     }else{
+        //         return "Student not found"
+        //     }
+        // }
+
+
+        function removeStudent(grade) {
+
+            students = students.filter(s => s.grade !== 'Fail')
+            return students
+        }
+
+
+
+
+        // average marks 
+
+        let averageMarks = () => {
+            if (students.length === 0) return 0
+
+            return totalMarks() / students.length
+
+        }
+
+
+
+
+        showMessage()
+
+        addStudent("Abid", 90)
+        addStudent("Ridoy", 85)
+        addStudent("Saem", 75)
+        addStudent("Fahim", 50)
+
+        showStudent()
+        console.log("Total Marks : ", totalMarks())
+        console.log("Average Marks : ", averageMarks())
+
+        console.log(findStudent(2))
+        console.log(findStudent(3))
+
+        showStudentDetails(students[0])
+
+
+
+        console.log("Students who Passed :" ,removeStudent())
+
+        // console.log(deleteStudent(4))
+
+
+        showStudent()
+
+
+        console.log("Total Marks : ", totalMarks())
+        console.log("Average Marks : ", averageMarks())
+    </script>
+
+
+
+
+
+</body>
+
+</html>
